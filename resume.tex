@@ -1,170 +1,145 @@
+% !TeX program = xelatex
 \documentclass[10pt,a4paper]{article}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage[hidelinks]{hyperref}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[
+  BoldFont=lmroman10-bold.otf,
+  ItalicFont=lmroman10-italic.otf,
+  BoldItalicFont=lmroman10-bolditalic.otf,
+  Ligatures={TeX,NoCommon},
+  Kerning=Off
+]
+\usepackage[a4paper,left=1.65cm,right=1.65cm,top=1.45cm,bottom=1.55cm]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{
-    pdftitle={Mostapha Benlagha - Senior Full-Stack Software Engineer},
-    pdfauthor={Mostapha Benlagha},
-    pdfsubject={Professional experience and selected software engineering projects},
-    pdfkeywords={TypeScript, React, Node.js, Python, Django, AWS, Software Engineer}
+  pdftitle={Mostapha Benlagha - Senior Full-Stack Software Engineer},
+  pdfauthor={Mostapha Benlagha},
+  pdfsubject={Software engineering experience, projects, education, and languages},
+  pdfkeywords={Software Engineer, Full-Stack, TypeScript, React, Node.js, Python, Django, AWS},
+  pdfdisplaydoctitle=true
 }
-\usepackage[none]{hyphenat}
+\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlength{\hoffset}{-1in}
-\setlength{\voffset}{-1in}
-\setlength{\oddsidemargin}{1.5cm}
-\setlength{\evensidemargin}{1.5cm}
-\setlength{\topmargin}{1.25cm}
-\setlength{\headheight}{0pt}
-\setlength{\headsep}{0pt}
-\setlength{\textwidth}{18cm}
-\setlength{\textheight}{27cm}
-\setlength{\footskip}{0pt}
-\sloppy
-\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
-
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
 \newcommand{\resumeSection}[1]{%
-    \vspace{0.65em}%
-    {\large\textbf{#1}}\par
-    \vspace{0.12em}\hrule\vspace{0.35em}%
+  \par\vspace{0.7em}{\large\textbf{#1}}\par
+  \vspace{0.1em}\hrule\vspace{0.35em}
+}
+\newcommand{\resumeRole}[4]{%
+  \par\vspace{0.3em}\textbf{#1}\hfill #2\\
+  \textit{#3}\hfill \textit{#4}\par
 }
 \newenvironment{resumeItems}{%
-    \begin{itemize}
-    \setlength{\itemsep}{0.14em}
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.35em}
+    \setlength{\labelsep}{0.5em}
+    \setlength{\itemsep}{0.15em}
     \setlength{\parsep}{0pt}
-    \setlength{\parskip}{0pt}
-    \setlength{\topsep}{0.16em}
-}{\end{itemize}}
-\newcommand{\resumeRole}[4]{%
-    \vspace{0.25em}%
-    \textbf{#1}\hfill #2\\
-    \textit{#3}\hfill \textit{#4}\par
-}
+    \setlength{\topsep}{0.25em}
+    \setlength{\partopsep}{0pt}
+  }
+}{\end{list}}
 \newcommand{\resumeProject}[4]{%
-    \vspace{0.45em}%
-    \textbf{#1}\hfill #2\\
-    #3\\
-    {\small\textbf{Technologies:} #4}\par
+  \par\vspace{0.75em}\textbf{#1}\hfill\textit{#2}\\[0.15em]
+  #3\\
+  \textit{Stack: #4}\par
 }
-
 \begin{document}
-\fontsize{10.5}{12.5}\selectfont
+\fontsize{10}{11.7}\selectfont
+\spaceskip=3.8pt\relax
+\xspaceskip=3.8pt\relax
 
-{\Large\textbf{Mostapha Benlagha}}\\[0.15em]
-\textbf{Senior Full-Stack Software Engineer}\\[0.15em]
-Krefeld, Germany \textbar{}
+{\Large\textbf{Mostapha Benlagha}}\\
+Senior Full-Stack Software Engineer\\
+Wuppertal, Germany \textbar{}
 \href{mailto:mos.benlagha@gmail.com}{mos.benlagha@gmail.com} \textbar{}
 +49 152 07191067\\
-\href{https://mostapha-benlagha.github.io/}{mostapha-benlagha.github.io} \textbar{}
-\href{https://www.linkedin.com/in/mostapha-benlagha/}{LinkedIn} \textbar{}
-\href{https://github.com/mostapha-benlagha}{github.com/mostapha-benlagha}
+\href{https://www.linkedin.com/in/mostapha-benlagha}{LinkedIn} \textbar{}
+\href{https://github.com/mostapha-benlagha}{GitHub} \textbar{}
+\href{https://mostapha-benlagha.github.io/}{Portfolio}
 
 \resumeSection{Professional Summary}
-Senior Full-Stack Software Engineer building production web, mobile, and SaaS applications since 2019.
-Hands-on experience with TypeScript, React, Angular, Node.js, Python, and Django, including
-distributed services, data pipelines, and AWS deployments. Experience leading distributed engineering teams
-and contributing to World Food Programme applications through Reckon Digital.
+Senior Full-Stack Software Engineer with 7+ years of experience delivering production web, mobile, and SaaS platforms.
+Experienced in TypeScript, Node.js, Python, React, distributed services, and application modernization.
+Served as Development Team Lead for a distributed team of up to eight developers, remaining hands-on in architecture,
+code reviews, and delivery; currently contributing to UN World Food Programme applications and data pipelines through Reckon Digital.
 
 \resumeSection{Technical Skills}
-\textbf{Frontend:} TypeScript, JavaScript, React, Next.js, Angular, RxJS, Redux, NgRx\\
-\textbf{Backend:} Node.js, NestJS, Express.js, Python, Django, REST APIs, GraphQL\\
+\textbf{Frontend:} TypeScript, JavaScript, React, Next.js, Angular, Vue.js, RxJS, Redux, NgRx\\
+\textbf{Backend:} Node.js, NestJS, Express.js, Python, Django, REST APIs (earlier: Laravel)\\
 \textbf{Data and messaging:} PostgreSQL, MongoDB, MySQL, Redis, RabbitMQ, Apache Airflow\\
-\textbf{Cloud and delivery:} AWS (EC2, S3, RDS, Lambda), Docker, GitHub Actions, CI/CD, Git\\
-\textbf{Mobile:} React Native, Expo \textbar{} \textbf{Engineering:} API design, microservices, testing, code review, mentoring
+\textbf{Cloud and delivery:} AWS (EC2, S3, RDS, Lambda), Docker, GitHub Actions, CI/CD\\
+\textbf{Mobile and engineering:} React Native, Expo, microservices, testing, code review, mentoring
 
 \resumeSection{Work Experience}
-
-\resumeRole{Reckon Digital}{Dec 2025 -- Present}{Senior Software Engineer, Contractor}{UK, Remote}
+\resumeRole{Reckon Digital}{Dec 2025 -- Present}%
+{Senior Software Engineer, Contractor}{UK, Remote}
+\textit{Full-stack and data engineering across three UN WFP platforms: Survey Designer, AIMS, and VAM Core Engine.}\\
+\textit{Dec 2025 -- Jul 2026: part-time with flexible hours alongside SoBiapi, with both companies' agreement.}
 \begin{resumeItems}
-    \item Develop and maintain React and Django applications for the United Nations World Food Programme (WFP), including Survey Designer and the AIMS satellite-monitoring platform.
-    \item Improve survey validation, error handling, and logging; contribute external choice-file validation and automated tests to the public Survey Designer repository.
-    \item Develop Python pipelines orchestrated with Apache Airflow to integrate APIs, transform data, and transfer results between databases and downstream systems.
-    \item Containerize applications and processing jobs with Docker and support deployments on AWS.
+  \item Developed Survey Designer features including notifications, survey validation, error handling, and automated tests using React and Django.
+  \item Contributed to AIMS, WFP's satellite-monitoring platform, developing and maintaining application functionality across the frontend and backend.
+  \item Built production Python pipelines for VAM Core Engine, using Apache Airflow to ingest, validate, transform, and deliver data between APIs, databases, and downstream WFP systems.
+  \item Containerized processing jobs with Docker and supported AWS deployments and production maintenance.
 \end{resumeItems}
+\textit{Survey Designer:} \href{https://github.com/wfp/surveydesigner}{GitHub repository} \textbar{}
+\href{https://www.surveydesigner.vam.wfp.org/}{Live application}
 
-\resumeRole{SoBiapi}{Jul 2022 -- Jul 2026}{Development Team Lead}{Remote}
+\resumeRole{SoBiapi}{Nov 2021 -- Jul 2026}%
+{Development Team Lead (Jul 2022 -- Jul 2026)}{Remote}
+\textit{Earlier roles: Frontend Developer (Nov 2021 -- Jan 2022); Lead Frontend Developer (Jan -- Jul 2022).}
 \begin{resumeItems}
-    \item Led and mentored a distributed team of 7--8 developers, coordinating technical decisions, code reviews, release planning, and client communication.
-    \item Maintained and evolved Skillpilot for over three years, working across Angular interfaces, Node.js and Express services, and MongoDB data models.
-    \item Delivered web and mobile features for RaceLink using NestJS microservices, RabbitMQ, React, and React Native; contributed to NXT Agent and NXT Profiling.
-    \item Built REST APIs, reviewed implementation quality, and supported unit and integration testing across client applications.
-\end{resumeItems}
-
-\resumeRole{SoBiapi}{Jan 2022 -- Jul 2022}{Lead Frontend Developer}{Remote}
-\begin{resumeItems}
-    \item Led frontend delivery for Angular applications, defining component patterns, reviewing changes, and coordinating releases with designers and backend engineers.
-\end{resumeItems}
-
-\resumeRole{SoBiapi}{Nov 2021 -- Jan 2022}{Frontend Developer}{Remote}
-\begin{resumeItems}
-    \item Built Angular and React interfaces, reusable TypeScript components, forms, and validation; maintained and improved existing applications.
+  \item As Development Team Lead, guided a distributed team of up to eight developers: owned architectural direction, code reviews, mentoring, releases, and client communication while remaining hands-on in development.
+  \item Co-led the modernization and ongoing development of Skillpilot, a learning-management platform: refactored legacy Angular code, introduced state management and automated tests, and redesigned learner workflows and reporting interfaces.
+  \item Refactored Skillpilot Express.js services, adding database transactions, caching, security measures, and improvements to integrations and business workflows.
+  \item Developed RaceLink, a motorsport community platform spanning web and mobile applications; built NestJS services with RabbitMQ, Redis, and WebSockets for asynchronous workflows and real-time messaging.
+  \item Delivered additional client projects using Angular, Vue.js, React, and React Native; contributed to Docker deployments and collaborated with clients on technical decisions.
 \end{resumeItems}
 
 \resumeRole{Inside 360 Algeria}{Aug 2021 -- Nov 2021}{Full-Stack Developer}{Algiers, Algeria}
 \begin{resumeItems}
-    \item Developed Angular and Node.js application features, implemented REST APIs, and worked with MongoDB and PostgreSQL data models.
+  \item Developed Angular and Node.js application features, REST APIs, and MongoDB/PostgreSQL integrations.
 \end{resumeItems}
 
 \resumeRole{ITexc Agency}{Jan 2019 -- Mar 2021}{Full-Stack Developer}{Algiers, Algeria}
 \begin{resumeItems}
-    \item Developed client web applications from requirements to deployment, delivering responsive interfaces and backend API integrations.
+  \item Developed full-stack applications for startups and e-commerce businesses using Laravel, Vue.js, Angular, and Node.js.
+  \item Built responsive frontend interfaces, backend functionality, and REST API integrations to support client requirements and business workflows.
 \end{resumeItems}
 
 \newpage
+\resumeSection{Selected Products and Additional Work}
 
-{\large\textbf{Mostapha Benlagha}}\hfill Selected work and qualifications\par
-\resumeSection{Selected Projects}
+\resumeProject{Skillpilot -- Learning and Skills Management}%
+{SoBiapi \textbar{} \href{https://skillpilot.io}{skillpilot.io}}%
+{Multi-tenant learning-management product covering learner progress, certification, reporting, and administrative workflows.}%
+{Angular, TypeScript, Express.js, MongoDB}
 
-\resumeProject{WFP Survey Designer}{\href{https://github.com/wfp/surveydesigner}{Public repository}}%
-{Contribute to a survey-building application for standardized humanitarian assessments and monitoring.
-Added external choice-file validation with configurable limits and automated tests, and improved error handling and logging.
-Public contributions: \href{https://github.com/wfp/surveydesigner/pull/171}{PR \#171} and \href{https://github.com/wfp/surveydesigner/pull/146}{PR \#146}.}%
-{React, Python, Django, PostgreSQL, Docker}
+\resumeProject{RaceLink -- Motorsport Network}%
+{SoBiapi \textbar{} \href{https://racelink-app.co}{racelink-app.co}}%
+{Web and mobile motorsport community platform featuring profiles, social feeds, events, administration tools, and AI-assisted content moderation.}%
+{NestJS, React, React Native, PostgreSQL, Redis, RabbitMQ}
 
-\resumeProject{AIMS and WFP Data Pipelines}{Reckon Digital}%
-{Contribute to a satellite-monitoring platform for assets and projects in remote areas. Develop scheduled Python workflows that retrieve data from databases and APIs, perform transformations, and write results to downstream systems.}%
-{Python, Django, React, Apache Airflow, Docker, AWS}
+\resumeProject{Sasurf -- Identity Verification}%
+{SoBiapi \textbar{} \href{https://sasurf.com}{sasurf.com}}%
+{Developed multi-tenant verification workflows covering document extraction, face comparison, liveness checks, two-factor authentication, partner onboarding, and administration.}%
+{React, NestJS, MongoDB, MediaPipe, TOTP}
 
-\resumeProject{RaceLink -- Motorsport Network}{\href{https://racelink-app.co/}{racelink-app.co}}%
-{Built services, an administration dashboard, and a mobile application for a motorsport social and professional network.
-Developed socket-based messaging and AI-assisted content moderation, with message-driven services, caching, and object storage.}%
-{NestJS, RabbitMQ, PostgreSQL, Redis, MinIO, WebSockets, React, React Native / Expo}
-
-\resumeProject{Skillpilot -- Learning and Skills Management}{\href{https://skillpilot.io/}{skillpilot.io}}%
-{Team Lead and Senior Engineer for over three years of product development and maintenance.
-Worked on learner progress tracking, certification workflows, and reporting, while coordinating delivery and reviewing changes across the stack.}%
-{Angular, TypeScript, Node.js, Express.js, MongoDB}
-
-\resumeProject{Sasurf -- Identity Verification}{\href{https://sasurf.com/}{sasurf.com}}%
-{Developed a multi-tenant verification platform with partner onboarding, document extraction, face comparison, liveness checks, two-factor authentication, and an administration back office.}%
-{React, NestJS, MongoDB, MediaPipe, OpenRouter, TOTP}
-
-\resumeProject{NXT Agent and NXT Profiling}{SoBiapi}%
-{Built AI-assisted real-estate productivity features, meeting simulations, scheduling, and team-management tools.
-Developed automated extraction and enrichment workflows to turn public professional data into structured client insights.}%
-{Next.js, Node.js, MongoDB, AI integration, web scraping}
-
-\resumeProject{GGCorp -- Gaming Platform}{\href{https://referral.ggcorp.me/}{ggcorp.me}}%
-{Maintain back-office features, fix bugs, and build management tools. Own GitHub Actions workflows and deployment pipelines.}%
-{Laravel, React, GitHub Actions, CI/CD}
-
-\resumeProject{Greadn -- Freelance Pricing}{\href{https://greadn.com/}{greadn.com}}%
-{Developed SaaS dashboards and back-office interfaces with React and a custom UI library for a product that helps freelancers assess and set their rates.}%
-{React, custom UI library}
+\resumeProject{NXT Agent -- Real-Estate Data Automation}{SoBiapi}%
+{Built pipelines to collect publicly available French real-estate data, structure scraped information with AI, and validate and filter records for downstream use.}%
+{Next.js, Node.js, MongoDB, web scraping, AI integration}
 
 \resumeSection{Education}
-\textbf{University of Science and Technology Houari Boumediene}\\
-Bachelor's Degree in Computer Science\\[0.2em]
-\textbf{Higher School of Computer Science (ESI)} -- Preparatory Classes in Computer Science
+\textbf{University of Science and Technology Houari Boumediene (USTHB)}\hfill Jul 2020\\
+Bachelor's Degree in Computer Science\\[0.25em]
+\textbf{École Supérieure en Informatique de Sidi Bel Abbès (ESI SBA)}\hfill 2015--2017\\
+Computer Science (preparatory studies)
 
-\resumeSection{Languages and Selected Certifications}
-\textbf{English:} C2 (EF SET, 79/100) \textbar{} \textbf{French:} Professional proficiency\\
-\textbf{Arabic:} Native \textbar{} \textbf{German:} A2, actively improving\\[0.25em]
-Angular Intermediate (HackerRank) \textbar{} Angular (TestDome) \textbar{}
-Python (Kaggle) \textbar{} JavaScript Algorithms and Data Structures (freeCodeCamp)
+\resumeSection{Languages}
+English: Fluent \textbar{} French: Professional proficiency\\
+Arabic: Native \textbar{} German: A2, actively improving
 
 \end{document}
