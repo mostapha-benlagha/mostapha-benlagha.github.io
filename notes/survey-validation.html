@@ -1,46 +1,41 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Validating survey files before publishing | Mostapha Benlagha</title>
-<meta name="description" content="An engineering note on external CSV validation, meaningful errors, and testing before side effects, based on Mostapha Benlagha’s public Survey Designer contributions.">
+<meta name="description" content="An engineering note on external CSV validation, meaningful errors, and tests before side effects, based on public Survey Designer contributions.">
 <meta name="author" content="Mostapha Benlagha">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f7f8fc">
+<meta name="theme-color" content="#ece7e1">
+<meta name="google-site-verification" content="KffzT0KibC17-NzsrEFf4VyrbWqPWx3S7Y0kwCkHc-Q">
 <link rel="canonical" href="https://mostapha-benlagha.github.io/notes/survey-validation.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preload" href="../fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="article">
+<link rel="preload" href="../fonts/italiana-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://mostapha-benlagha.github.io/notes/survey-validation.html">
-<meta property="og:title" content="Validating survey files before publishing">
-<meta property="og:description" content="Where validation belongs, how to classify failures, and how to prove invalid input never reaches an external service.">
+<meta property="og:title" content="Validating survey files before publishing | Mostapha Benlagha">
+<meta property="og:description" content="An engineering note on external CSV validation, meaningful errors, and tests before side effects, based on public Survey Designer contributions.">
 <meta property="og:site_name" content="Mostapha Benlagha">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://mostapha-benlagha.github.io/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mostapha Benlagha, senior full-stack engineer in Wuppertal, Germany.">
-<meta property="article:published_time" content="2026-12-06">
+<meta property="og:image:alt" content="Mostapha Benlagha — Senior full-stack software engineer, Wuppertal, Germany">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Validating survey files before publishing">
-<meta name="twitter:description" content="An engineering note based on public Survey Designer contributions.">
+<meta name="twitter:title" content="Validating survey files before publishing | Mostapha Benlagha">
+<meta name="twitter:description" content="An engineering note on external CSV validation, meaningful errors, and tests before side effects, based on public Survey Designer contributions.">
 <meta name="twitter:image" content="https://mostapha-benlagha.github.io/social-preview.png">
-<meta name="twitter:image:alt" content="Mostapha Benlagha, senior full-stack engineer in Wuppertal, Germany.">
-<script>try{const t=localStorage.getItem('portfolio-theme-v2');if(t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
-<link rel="stylesheet" href="../styles.css?v=20261206-1">
-<script src="../theme.js?v=20261206-1" defer></script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Validating survey files before publishing","description":"An engineering note on validation boundaries, error classification, and testing before side effects.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"en","author":{"@type":"Person","name":"Mostapha Benlagha","url":"https://mostapha-benlagha.github.io/"},"mainEntityOfPage":"https://mostapha-benlagha.github.io/notes/survey-validation.html","image":"https://mostapha-benlagha.github.io/social-preview.png","citation":["https://github.com/wfp/surveydesigner/pull/171","https://github.com/wfp/surveydesigner/pull/146"]}
-</script>
+<meta name="twitter:image:alt" content="Mostapha Benlagha — Senior full-stack software engineer">
+<link rel="stylesheet" href="../styles.css?v=20261209-1">
+<script src="../theme.js?v=20261209-1" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validating survey files before publishing", "datePublished": "2026-12-06", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Mostapha Benlagha", "url": "https://mostapha-benlagha.github.io/"}, "mainEntityOfPage": "https://mostapha-benlagha.github.io/notes/survey-validation.html", "image": "https://mostapha-benlagha.github.io/social-preview.png", "citation": ["https://github.com/wfp/surveydesigner/pull/171", "https://github.com/wfp/surveydesigner/pull/146"]}</script>
 </head>
-<body>
+<body class="paper">
 <a class="skip" href="#main">Skip to content</a>
-<header class="note-header wrap"><nav class="note-nav" aria-label="Article navigation"><a href="../index.html#engineering">Mostapha Benlagha · Portfolio</a><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark theme" aria-pressed="false" hidden><span aria-hidden="true">◐</span></button></nav></header>
-<main id="main" class="note-main">
-<article>
+<aside class="rail" aria-label="Work navigation"><a class="rail-back" href="../work.html">Work</a><span class="rail-line" aria-hidden="true"></span><span class="copyright">© 2026</span></aside><main id="main" class="note-main page-enter"><article>
 <p class="section-kicker">Engineering note · Python / Django</p>
 <h1>Validating survey files before publishing</h1>
 <p class="note-deck">A file can be readable, valid CSV, and still be wrong for the survey that depends on it. The useful boundary is the point before that mistake becomes an external action.</p>
@@ -74,8 +69,6 @@
 <div class="note-callout"><strong>The practical result:</strong> reject invalid input before external effects, preserve enough context to identify the problem, and test that the forbidden action never happened. Those are reviewable behavior changes, even when no business metric is available.</div>
 
 <div class="note-sources"><h2>Public implementation and context</h2><ul><li><a href="https://github.com/wfp/surveydesigner/pull/171">PR #171: external choice-file validation and configuration</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://github.com/wfp/surveydesigner/pull/146">PR #146: error handling and logging</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://vamresources.manuals.wfp.org/docs/survey-designer">WFP Survey Designer product documentation</a>.</li></ul></div>
-</article>
-</main>
-<footer class="wrap footer"><span>© 2026 Mostapha Benlagha</span><div class="footer-links"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div></footer>
+</article><footer class="next-page"><a href="../work.html">More work</a></footer></main>
 </body>
 </html>

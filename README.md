@@ -1,54 +1,52 @@
-# Mostapha Benlagha — Portfolio
+# Mostapha Benlagha — Editorial portfolio
 
-A light-first static portfolio with a Vuesax-inspired visual direction, readable project contributions, and a visible experience timeline.
+An alternate portfolio design on `codex/lauren-waller-design`, recreating the composition and page structure of [Lauren Waller’s portfolio](https://lauren-waller.com/) with Mostapha’s own content.
 
-## Files
+The home page uses an ivory background, large serif navigation, a fixed social rail, and a compact engineering-note feature. Work and Contact use charcoal backgrounds. About, project case studies, and the engineering note use an editorial ivory layout. Resume replaces the reference’s Shop navigation item.
 
-- `index.html`: complete page content, metadata, and structured data.
-- `styles.css`: responsive layout, accessible contrast, dark and light themes.
-- `theme.js`: optional theme control. The page content works without JavaScript.
-- `index2.html`: compatibility redirect from the previous light-theme page.
-- `fonts/`: self-hosted variable WOFF2 fonts and licenses.
-- `Mostapha_benlagha_resume.pdf`: the two-page resume linked from the page.
-- `resume.tex`: editable LaTeX source for the published resume.
-- `notes/survey-validation.html`: an engineering note grounded in the linked public contributions.
-- `social-preview.png`: the 1200×630 Open Graph and Twitter preview.
+## Typography and assets
 
-No package installation, framework build, remote font request, or animation library is required. DM Sans and Sora are served locally from fonts/, with their OFL licenses included. Hover and press feedback use CSS; JavaScript handles theme preference, active navigation, and copying the contact email. Publish the repository root with GitHub Pages.
+The display typeface is **Italiana**, the approved open-license alternative to the reference’s commercial GrandSlang font. Body text uses **Montserrat**, matching the reference’s font family. Both are self-hosted WOFF2 files with their SIL Open Font License texts in `fonts/`.
+
+The portrait belongs to Mostapha. The feature illustration, workflow diagrams, favicon, and social preview are original assets. Workflow diagrams show simplified logical steps. No reference-site copy, project imagery, commercial font files, or Framer runtime is included.
+
+## Pages
+
+- `index.html`: home, navigation, profile metadata and JSON-LD.
+- `work.html`: five projects with desktop hover/focus previews.
+- `about.html`: biography, all four employers, technical focus, education and languages.
+- `contact.html`: email, LinkedIn, GitHub, target roles and Chancenkarte status.
+- `work/*.html`: five case studies covering context, responsibilities, contributions, results and technology.
+- `notes/survey-validation.html`: the existing engineering note and public contribution links, restyled to match.
+- `Mostapha_benlagha_resume.pdf` and `resume.tex`: the verified two-page resume, preserved from the main branch.
+- `styles.css`: responsive layout and reduced-motion behavior.
+- `theme.js`: email copying and compatibility with previous single-page section URLs.
+- `social-preview.png`: 1200×630 Open Graph/Twitter preview.
+
+There is no build step, framework, third-party script, or remote font request. Content and navigation work without JavaScript. Previous single-page hashes are forwarded to their matching pages when JavaScript is available.
 
 ## Local preview
 
-Serve this directory with a static HTTP server, for example:
+Serve this directory:
 
 ```sh
-python -m http.server 8765 --bind 127.0.0.1
+python -m http.server 8766 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:8765/.
+Open http://127.0.0.1:8766/. GitHub Pages serves the repository root when this branch is selected or merged; creating the branch does not change the production Pages source.
 
-## Editing
+## Content integrity
 
-Keep the project technologies and contribution descriptions grounded in actual work. Keep `resume.tex` and the published PDF in sync when updating the resume. The resume uses `fontspec`: compile with XeLaTeX or Tectonic, not pdfLaTeX. Explicit word spacing, disabled common ligatures, and disabled kerning preserve text extraction.
+Reckon Digital was part-time with flexible hours during the December 2025–July 2026 overlap with SoBiapi, with both companies’ agreement. The Team Lead role ran July 2022–July 2026; total SoBiapi employment ran November 2021–July 2026. Dates and the overlap explanation match the resume.
 
-Both themes share the same content, and the theme preference is stored only in the visitor's browser. The English-language site deliberately uses `en_US` for Open Graph locale; the profile address and visible content identify Wuppertal, Germany.
+The contact page uses the confirmed Chancenkarte status. See the [official employment guidance](https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/employment-opportunity-card-holders). WFP work is attributed through Reckon Digital; public naming was confirmed by Mostapha.
 
-## Content and verification
+Keep project descriptions grounded in supplied facts and public evidence. Do not invent business metrics. Private client code remains private. To update the resume, edit `resume.tex`, compile with XeLaTeX or Tectonic, visually review both pages, and verify text extraction.
 
-The portfolio presents five project entries, followed by experience, public evidence, skills grouped by depth, and qualifications. Project diagrams are simplified illustrations, not screenshots. Contributions describe concrete behavior without invented business metrics. Private client source code is not published.
-
-Reckon Digital was part-time with flexible hours during the December 2025–July 2026 overlap with SoBiapi, with both companies' agreement. The Team Lead role ran July 2022–July 2026; total SoBiapi employment ran November 2021–July 2026. These dates and the overlap explanation appear in both the portfolio and the resume.
-
-The contact section states the confirmed Chancenkarte status. Full-time employment requires a change to an appropriate residence permit; it does not claim unrestricted work authorization. See the [official employer guidance](https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/employment-opportunity-card-holders).
-
-For validation, serve the repository and run Lighthouse in mobile and desktop modes. Check local links, JSON-LD, social image dimensions, keyboard focus, both themes, and small-screen overflow. Recompile and visually review both PDF pages after resume edits, and compare extraction with independent readers. Lighthouse scores are lab results, not a guarantee of field performance.
-
-## Evidence and product context
+## Public evidence
 
 - [WFP Survey Designer documentation](https://vamresources.manuals.wfp.org/docs/survey-designer)
-- [External choice-file validation contribution](https://github.com/wfp/surveydesigner/pull/171)
-- [Error handling and logging contribution](https://github.com/wfp/surveydesigner/pull/146)
-- [WFP AIMS](https://aims.vam.wfp.org/)
-- [RaceLink product](https://racelink-app.co/)
-- [Greadn product](https://greadn.com/)
+- [Validation contribution, PR #171](https://github.com/wfp/surveydesigner/pull/171)
+- [Error handling contribution, PR #146](https://github.com/wfp/surveydesigner/pull/146)
 
-Product descriptions do not imply personal ownership of every product feature.
+Validate internal links, metadata, structured data, mobile widths, keyboard focus, copy-email behavior, and Lighthouse mobile/desktop scores before publishing. Lighthouse scores are lab results.
