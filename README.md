@@ -1,6 +1,6 @@
 # Mostapha Benlagha — Editorial portfolio
 
-An alternate portfolio design on `codex/lauren-waller-design`, recreating the composition and page structure of [Lauren Waller’s portfolio](https://lauren-waller.com/) with Mostapha’s own content.
+A static portfolio recreating the composition and page structure of [Lauren Waller’s portfolio](https://lauren-waller.com/) with Mostapha’s own content. This design is published from `main`. The previous portfolio is preserved on `codex/portfolio-before-editorial-2026-12-09`.
 
 The home page uses an ivory background, large serif navigation, a fixed social rail, and a compact engineering-note feature. Work and Contact use charcoal backgrounds. About, project case studies, and the engineering note use an editorial ivory layout. Resume replaces the reference’s Shop navigation item.
 
@@ -33,7 +33,7 @@ Serve this directory:
 python -m http.server 8766 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8766/. GitHub Pages serves the repository root when this branch is selected or merged; creating the branch does not change the production Pages source.
+Open http://127.0.0.1:8766/. GitHub Pages publishes the repository root from `main`.
 
 ## Content integrity
 
