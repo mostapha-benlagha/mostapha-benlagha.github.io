@@ -6,7 +6,7 @@ The home page uses an ivory background, large serif navigation, a fixed social r
 
 ## Typography and assets
 
-The display typeface is **Italiana**, the approved open-license alternative to the reference’s commercial GrandSlang font. Body text uses **Montserrat**, matching the reference’s font family. Both are self-hosted WOFF2 files with their SIL Open Font License texts in `fonts/`.
+Titles and display text use **Instrument Serif**. Body text uses **Work Sans**, selected for the bio and reading text. Both are open-license, self-hosted WOFF2 files with their SIL Open Font License texts in `fonts/`.
 
 The portrait belongs to Mostapha. The feature illustration, workflow diagrams, favicon, and social preview are original assets. Workflow diagrams show simplified logical steps. No reference-site copy, project imagery, commercial font files, or Framer runtime is included.
 
@@ -49,7 +49,7 @@ Keep project descriptions grounded in supplied facts and public evidence. Do not
 
 The home, About, Contact, and Creator pages connect the engineering identity to the official Instagram `mostapha.benlagha` and TikTok `mostapha.yap` profiles, using visible links and one stable `Person` identifier with `sameAs` and alternate public names. The Creator and About pages use `ProfilePage` structured data.
 
-Follower figures were read from the public profile pages on 10 December 2026: Instagram displayed 42.4K and TikTok displayed 7,309. The 3.2M and 1.6M reel view figures were supplied by Mostapha and are shown as approximate December 2026 figures. Update the date when refreshing counts. Cross-platform follower counts are visible text, not `interactionStatistic` claims about followers of this website.
+Mostapha updated the approximate follower figures on 16 December 2026: Instagram 50K and TikTok 10K. The 3.2M and 1.6M reel view figures were supplied by Mostapha and are shown as approximate December 2026 figures. Update the date when refreshing counts. Cross-platform follower counts are visible text, not `interactionStatistic` claims about followers of this website.
 
 The selected reels cover gym life, everyday experiences, degree recognition, and finding accommodation before moving. Their summaries describe the posts; they do not reproduce immigration or housing advice. Native links and text keep the page readable without platform embeds or JavaScript.
 
