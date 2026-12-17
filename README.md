@@ -13,13 +13,13 @@ The portrait belongs to Mostapha. The feature illustration, workflow diagrams, f
 ## Pages
 
 - `index.html`: home, navigation, profile metadata and JSON-LD.
-- `work.html`: five projects with desktop hover/focus previews.
+- `work.html`: seven projects with desktop hover/focus previews.
 - `about.html`: biography, all four employers, technical focus, education and languages.
-- `contact.html`: email, LinkedIn, GitHub, target roles and Chancenkarte status.
+- `contact.html`: email, phone, social profiles, target roles and two weeks’ notice.
 - `creator.html`: creator biography, official Instagram/TikTok profiles, dated audience figures, and four selected Instagram reels.
-- `work/*.html`: five case studies covering context, responsibilities, contributions, results and technology.
+- `work/*.html`: seven case studies covering Greadn, Skillpilot, RaceLink, SASURF, NXT Agent, Survey Designer, and AIMS/VAM; each explains context, contributions, results and technology.
 - `notes/survey-validation.html`: the existing engineering note and public contribution links, restyled to match.
-- `Mostapha_benlagha_resume.pdf` and `resume.tex`: the verified two-page resume, preserved from the main branch.
+- `Mostapha_benlagha_resume.pdf` and `resume.tex`: exact copies of the final Full-Stack resume PDF and LaTeX source approved on 17 December 2026. All four employers appear under one Professional Experience section on page one; skills, selected projects, education and languages appear on page two.
 - `styles.css`: responsive layout and reduced-motion behavior.
 - `theme.js`: email copying and compatibility with previous single-page section URLs.
 - `social-preview.png`: 1200×630 Open Graph/Twitter preview.
@@ -39,11 +39,13 @@ Open http://127.0.0.1:8766/. GitHub Pages publishes the repository root from `ma
 
 ## Content integrity
 
-Reckon Digital was part-time with flexible hours during the December 2025–July 2026 overlap with SoBiapi, with both companies’ agreement. The Team Lead role ran July 2022–July 2026; total SoBiapi employment ran November 2021–July 2026. Dates and the overlap explanation match the resume.
+Reckon Digital was a contract with flexible hours during the December 2025–July 2026 overlap with SoBiapi, with both companies’ agreement. The Team Lead role ran July 2022–July 2026; total SoBiapi employment ran November 2021–July 2026. Dates and the overlap explanation match the final resume.
 
-The contact page uses the confirmed Chancenkarte status. See the [official employment guidance](https://www.make-it-in-germany.com/en/looking-for-foreign-professionals/entering/employment-opportunity-card-holders). WFP work is attributed through Reckon Digital; public naming was confirmed by Mostapha.
+The final resume and contact page state two weeks’ notice. Permit details are omitted in line with Mostapha’s preference in the final resume discussion. WFP work is attributed through Reckon Digital; public naming was confirmed by Mostapha.
 
-Keep project descriptions grounded in supplied facts and public evidence. Do not invent business metrics. Private client code remains private. To update the resume, edit `resume.tex`, compile with XeLaTeX or Tectonic, visually review both pages, and verify text extraction.
+Keep project descriptions grounded in supplied facts and public evidence. Do not invent business metrics. The latest approved figures are up to nine developers on RaceLink, five client projects led, five junior developers mentored, 5,000+ Skillpilot students, 5,000+ Google Play downloads for RaceLink, and 5+ Python pipelines including two for VAM Nutrition. The Angular 9–15 migration took about a month, with later upgrades through Angular 18. SASURF uses Express.js, not NestJS. Private client code remains private.
+
+The published PDF is the final `Mostapha_Benlagha_Fullstack.pdf` from the linked resume discussion, copied without recompression or metadata changes; `resume.tex` is its matching source. To make future resume changes, compile with pdfLaTeX (also supported by Overleaf), visually review both pages, and verify text extraction. Update the version query on every resume link after replacing the PDF so returning visitors receive the latest file.
 
 ## Creator profiles and discovery
 

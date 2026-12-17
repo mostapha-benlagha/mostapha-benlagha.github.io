@@ -1,145 +1,117 @@
-% !TeX program = xelatex
-\documentclass[10pt,a4paper]{article}
-\usepackage{fontspec}
-\setmainfont{lmroman10-regular.otf}[
-  BoldFont=lmroman10-bold.otf,
-  ItalicFont=lmroman10-italic.otf,
-  BoldItalicFont=lmroman10-bolditalic.otf,
-  Ligatures={TeX,NoCommon},
-  Kerning=Off
-]
-\usepackage[a4paper,left=1.65cm,right=1.65cm,top=1.45cm,bottom=1.55cm]{geometry}
-\usepackage[hidelinks,unicode]{hyperref}
-\hypersetup{
-  pdftitle={Mostapha Benlagha - Senior Full-Stack Software Engineer},
-  pdfauthor={Mostapha Benlagha},
-  pdfsubject={Software engineering experience, projects, education, and languages},
-  pdfkeywords={Software Engineer, Full-Stack, TypeScript, React, Node.js, Python, Django, AWS},
-  pdfdisplaydoctitle=true
-}
-\ifdefined\XeTeXgenerateactualtext\XeTeXgenerateactualtext=1\fi
-\pagestyle{empty}
+% !TeX program = pdflatex
+% Paste this file into main.tex in Overleaf and compile with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Page layout
+\setlength{\textwidth}{174mm}
+\setlength{\textheight}{265mm}
+\setlength{\oddsidemargin}{-7.4mm}
+\setlength{\topmargin}{-9.4mm}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
+\pagestyle{empty}
 \raggedright
-\newcommand{\resumeSection}[1]{%
-  \par\vspace{0.7em}{\large\textbf{#1}}\par
-  \vspace{0.1em}\hrule\vspace{0.35em}
-}
-\newcommand{\resumeRole}[4]{%
-  \par\vspace{0.3em}\textbf{#1}\hfill #2\\
-  \textit{#3}\hfill \textit{#4}\par
-}
-\newenvironment{resumeItems}{%
-  \begin{list}{\textbullet}{%
-    \setlength{\leftmargin}{1.35em}
-    \setlength{\labelsep}{0.5em}
-    \setlength{\itemsep}{0.15em}
-    \setlength{\parsep}{0pt}
-    \setlength{\topsep}{0.25em}
-    \setlength{\partopsep}{0pt}
-  }
-}{\end{list}}
-\newcommand{\resumeProject}[4]{%
-  \par\vspace{0.75em}\textbf{#1}\hfill\textit{#2}\\[0.15em]
-  #3\\
-  \textit{Stack: #4}\par
-}
+\linespread{1.0}
+\hyphenpenalty=10000
+
+% Searchable text and plain black links
+\input{glyphtounicode}
+\pdfglyphtounicode{bullet}{2022}
+\pdfgentounicode=1
+\newcommand{\href}[2]{\mbox{\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\underline{#2}\pdfendlink}}
+\newcommand{\sep}{\enspace\textbar\enspace}
+
+% Section and job headings
+\newcommand{\heading}[1]{%
+  \par\vspace{12pt}{\large\bfseries #1}\par
+  \vspace{3pt}\hrule\vspace{7pt}}
+\newcommand{\role}[4]{%
+  \textbf{#1}\hfill #2\par
+  \textit{#3}\hfill\textit{#4}\par}
+\newcommand{\point}[1]{%
+  \par\vspace{4pt}\begingroup\hangindent=14pt
+  \makebox[14pt][l]{\textbullet}#1\par\endgroup}
+
 \begin{document}
-\fontsize{10}{11.7}\selectfont
-\spaceskip=3.8pt\relax
-\xspaceskip=3.8pt\relax
+\begin{center}
+  {\LARGE\bfseries Mostapha Benlagha}\\[4pt]
+  {\large Senior Full-Stack Software Engineer}\\[5pt]
+  Wuppertal, Germany\sep +49 152 07191067\sep
+  \href{mailto:mos.benlagha@gmail.com}{mos.benlagha@gmail.com}\\[3pt]
+  \href{https://www.linkedin.com/in/mostapha-benlagha}{LinkedIn}\sep
+  \href{https://github.com/mostapha-benlagha}{GitHub}\sep
+  \href{https://mostapha-benlagha.github.io/}{Portfolio}\sep
+  Two weeks' notice
+\end{center}
 
-{\Large\textbf{Mostapha Benlagha}}\\
-Senior Full-Stack Software Engineer\\
-Wuppertal, Germany \textbar{}
-\href{mailto:mos.benlagha@gmail.com}{mos.benlagha@gmail.com} \textbar{}
-+49 152 07191067\\
-\href{https://www.linkedin.com/in/mostapha-benlagha}{LinkedIn} \textbar{}
-\href{https://github.com/mostapha-benlagha}{GitHub} \textbar{}
-\href{https://mostapha-benlagha.github.io/}{Portfolio}
+Full-stack engineer with 7+ years of experience building web and mobile applications in TypeScript and Python. Led a team of up to nine through RaceLink's iOS and Android launch. Now building React and Django applications for the UN World Food Programme (WFP) as a contractor at Reckon Digital.
 
-\resumeSection{Professional Summary}
-Senior Full-Stack Software Engineer with 7+ years of experience delivering production web, mobile, and SaaS platforms.
-Experienced in TypeScript, Node.js, Python, React, distributed services, and application modernization.
-Served as Development Team Lead for a distributed team of up to eight developers, remaining hands-on in architecture,
-code reviews, and delivery; currently contributing to UN World Food Programme applications and data pipelines through Reckon Digital.
+\heading{Professional Experience}
+\role{Reckon Digital}{Dec 2025 -- Present}{Senior Software Engineer, Contractor}{Remote, UK}
+{\small Contract with flexible hours, concurrent with SoBiapi through July 2026.}\par
+\point{Built \href{https://github.com/wfp/surveydesigner/pull/171}{file validation} and \href{https://github.com/wfp/surveydesigner/pull/173}{dependency checks} in \href{https://www.surveydesigner.vam.wfp.org/}{Survey Designer} so authors can catch missing files and conflicting survey references before publication.}
+\point{Built bulk editing and recovery tools in React and Django so WFP analysts can update satellite assessments in batches and restore deleted records.}
+\point{Developed and maintained 5+ Python data pipelines, including two for VAM Nutrition. Refactored legacy jobs so temporary API failures trigger automatic retries.}
+\point{Changed WFP's food security pipeline to stop on incomplete database writes so Apache Airflow no longer marks partial loads as successful.}
+\point{Took Survey Designer features from prototype reviews with technical leads through QA and release in Azure DevOps. Deployed Core Engine pipelines to AWS with GitHub Actions.}
 
-\resumeSection{Technical Skills}
-\textbf{Frontend:} TypeScript, JavaScript, React, Next.js, Angular, Vue.js, RxJS, Redux, NgRx\\
-\textbf{Backend:} Node.js, NestJS, Express.js, Python, Django, REST APIs (earlier: Laravel)\\
-\textbf{Data and messaging:} PostgreSQL, MongoDB, MySQL, Redis, RabbitMQ, Apache Airflow\\
-\textbf{Cloud and delivery:} AWS (EC2, S3, RDS, Lambda), Docker, GitHub Actions, CI/CD\\
-\textbf{Mobile and engineering:} React Native, Expo, microservices, testing, code review, mentoring
+\vspace{10pt}
+\role{SoBiapi}{Nov 2021 -- Jul 2026}{Development Team Lead}{Remote}
+{\small Joined as Frontend Developer. Promoted to Lead Frontend Developer in Jan 2022 and Team Lead in Jul 2022.}\par
+\point{Led five client projects from scoping to launch. Presented architecture options to clients and agreed on release plans based on deadlines and team capacity.}
+\point{Led up to nine developers on RaceLink. Designed the core as a NestJS monolith to simplify the initial release and built real-time chat as a separate service.}
+\point{Co-led the modernization of Skillpilot, a learning platform serving 5,000+ students. Developed features across the frontend and backend for four years.}
+\point{Mentored five junior developers, reviewed code and conducted technical interviews and coding assessments.}
 
-\resumeSection{Work Experience}
-\resumeRole{Reckon Digital}{Dec 2025 -- Present}%
-{Senior Software Engineer, Contractor}{UK, Remote}
-\textit{Full-stack and data engineering across three UN WFP platforms: Survey Designer, AIMS, and VAM Core Engine.}\\
-\textit{Dec 2025 -- Jul 2026: part-time with flexible hours alongside SoBiapi, with both companies' agreement.}
-\begin{resumeItems}
-  \item Developed Survey Designer features including notifications, survey validation, error handling, and automated tests using React and Django.
-  \item Contributed to AIMS, WFP's satellite-monitoring platform, developing and maintaining application functionality across the frontend and backend.
-  \item Built production Python pipelines for VAM Core Engine, using Apache Airflow to ingest, validate, transform, and deliver data between APIs, databases, and downstream WFP systems.
-  \item Containerized processing jobs with Docker and supported AWS deployments and production maintenance.
-\end{resumeItems}
-\textit{Survey Designer:} \href{https://github.com/wfp/surveydesigner}{GitHub repository} \textbar{}
-\href{https://www.surveydesigner.vam.wfp.org/}{Live application}
-
-\resumeRole{SoBiapi}{Nov 2021 -- Jul 2026}%
-{Development Team Lead (Jul 2022 -- Jul 2026)}{Remote}
-\textit{Earlier roles: Frontend Developer (Nov 2021 -- Jan 2022); Lead Frontend Developer (Jan -- Jul 2022).}
-\begin{resumeItems}
-  \item As Development Team Lead, guided a distributed team of up to eight developers: owned architectural direction, code reviews, mentoring, releases, and client communication while remaining hands-on in development.
-  \item Co-led the modernization and ongoing development of Skillpilot, a learning-management platform: refactored legacy Angular code, introduced state management and automated tests, and redesigned learner workflows and reporting interfaces.
-  \item Refactored Skillpilot Express.js services, adding database transactions, caching, security measures, and improvements to integrations and business workflows.
-  \item Developed RaceLink, a motorsport community platform spanning web and mobile applications; built NestJS services with RabbitMQ, Redis, and WebSockets for asynchronous workflows and real-time messaging.
-  \item Delivered additional client projects using Angular, Vue.js, React, and React Native; contributed to Docker deployments and collaborated with clients on technical decisions.
-\end{resumeItems}
-
-\resumeRole{Inside 360 Algeria}{Aug 2021 -- Nov 2021}{Full-Stack Developer}{Algiers, Algeria}
-\begin{resumeItems}
-  \item Developed Angular and Node.js application features, REST APIs, and MongoDB/PostgreSQL integrations.
-\end{resumeItems}
-
-\resumeRole{ITexc Agency}{Jan 2019 -- Mar 2021}{Full-Stack Developer}{Algiers, Algeria}
-\begin{resumeItems}
-  \item Developed full-stack applications for startups and e-commerce businesses using Laravel, Vue.js, Angular, and Node.js.
-  \item Built responsive frontend interfaces, backend functionality, and REST API integrations to support client requirements and business workflows.
-\end{resumeItems}
+\vspace{10pt}
+\role{Inside 360 Algeria}{Aug 2021 -- Nov 2021}{Full-Stack Developer}{Algiers, Algeria}
+\point{Built Angular interfaces and Node.js REST APIs backed by MongoDB and PostgreSQL.}
+\vspace{10pt}
+\role{ITexc Agency}{Jan 2019 -- Mar 2021}{Full-Stack Developer}{Algiers, Algeria}
+\point{Built an Angular dashboard and Express.js APIs for \href{https://thebravespirit.org/}{The Brave Spirit}, so administrators could manage courses and users and track activity using data from MongoDB.}
+\point{Developed e-commerce features for Babashop and Full House DZ and contributed to Safariyatkom, a management application for travel agencies.}
 
 \newpage
-\resumeSection{Selected Products and Additional Work}
+\linespread{1.0}\selectfont
+\heading{Technical skills}
+\textbf{Frontend and mobile}\enspace TypeScript, JavaScript, Angular, React, React Native, Next.js\par
+\textbf{Backend and data}\enspace Node.js, NestJS, Express.js, Python, Django, PostgreSQL, MongoDB, Redis\par
+\textbf{Infrastructure}\enspace AWS, Docker, Dokploy, Azure DevOps, GitHub Actions, RabbitMQ, Airflow, Sentry\par
+\textbf{Design}\enspace Figma and Adobe Photoshop for freelance design projects\par
 
-\resumeProject{Skillpilot -- Learning and Skills Management}%
-{SoBiapi \textbar{} \href{https://skillpilot.io}{skillpilot.io}}%
-{Multi-tenant learning-management product covering learner progress, certification, reporting, and administrative workflows.}%
-{Angular, TypeScript, Express.js, MongoDB}
+\heading{Selected projects}
+\textbf{Greadn}\hfill\href{https://greadn.com/}{greadn.com}\par
+Greadn helps freelancers compare market rates, estimate profitability and set daily fees. Built the application from scratch, including a custom React component library, and took it to production.\par
+{\small\textit{React, Express.js, MongoDB}}\par
 
-\resumeProject{RaceLink -- Motorsport Network}%
-{SoBiapi \textbar{} \href{https://racelink-app.co}{racelink-app.co}}%
-{Web and mobile motorsport community platform featuring profiles, social feeds, events, administration tools, and AI-assisted content moderation.}%
-{NestJS, React, React Native, PostgreSQL, Redis, RabbitMQ}
+\vspace{8pt}
+\textbf{Skillpilot}\hfill\href{https://skillpilot.io/}{Skillpilot}\sep\href{https://upskilling.com/a-propos/}{Upskilling}\par
+Built scheduling, absence tracking and certification features for Skillpilot, introducing shared state management and automated tests. Refactored services and replaced libraries to upgrade Angular from 9 to 15 in about a month, then continued through Angular 18.\par
+{\small\textit{Angular, TypeScript, Express.js, MongoDB}}\par
 
-\resumeProject{Sasurf -- Identity Verification}%
-{SoBiapi \textbar{} \href{https://sasurf.com}{sasurf.com}}%
-{Developed multi-tenant verification workflows covering document extraction, face comparison, liveness checks, two-factor authentication, partner onboarding, and administration.}%
-{React, NestJS, MongoDB, MediaPipe, TOTP}
+\vspace{8pt}
+\textbf{RaceLink}\hfill\href{https://racelink-app.co/}{Website}\sep\href{https://apps.apple.com/us/app/racelink/id6755679484}{App Store}\sep\href{https://play.google.com/store/apps/details?id=co.racelink.app}{Google Play}\par
+RaceLink is a motorsport community app with a social feed, events, live chat and 5,000+ downloads on Google Play. Built WebSocket messaging for the React Native app and standardized RabbitMQ error handling across services.\par
+{\small\textit{React Native, NestJS, PostgreSQL, Redis, RabbitMQ, WebSockets, Docker, Dokploy}}\par
 
-\resumeProject{NXT Agent -- Real-Estate Data Automation}{SoBiapi}%
-{Built pipelines to collect publicly available French real-estate data, structure scraped information with AI, and validate and filter records for downstream use.}%
-{Next.js, Node.js, MongoDB, web scraping, AI integration}
+\vspace{8pt}
+\textbf{SASURF}\hfill\href{https://sasurf.com/}{sasurf.com}\par
+SASURF verifies customer identities for businesses and sends results to partners through webhooks. Refactored the Express.js API to exclude raw ID images from webhook payloads and added a React dashboard preview showing partners exactly which fields they receive.\par
+{\small\textit{React, Express.js, MongoDB, Docker, Dokploy}}\par
 
-\resumeSection{Education}
-\textbf{University of Science and Technology Houari Boumediene (USTHB)}\hfill Jul 2020\\
-Bachelor's Degree in Computer Science\\[0.25em]
-\textbf{École Supérieure en Informatique de Sidi Bel Abbès (ESI SBA)}\hfill 2015--2017\\
-Computer Science (preparatory studies)
+\vspace{8pt}
+\textbf{NXT Agent}\par
+NXT Agent helps real estate teams prepare for client appointments. Built AI-assisted meeting simulations and scheduling tools in Next.js.\par
 
-\resumeSection{Languages}
-English: Fluent \textbar{} French: Professional proficiency\\
-Arabic: Native \textbar{} German: A2, actively improving
+\heading{Education}
+\textbf{Bachelor's Degree in Computer Science} (Jul 2020)\par
+University of Science and Technology Houari Boumediene (USTHB), Algiers\par\vspace{5pt}
+\textbf{Preparatory Studies in Computer Science} (2015 -- 2017)\par
+École Supérieure en Informatique de Sidi Bel Abbès (ESI SBA)
 
+\heading{Languages}
+English (fluent)\sep French (professional proficiency)\sep Arabic (native)\sep German (A2)
 \end{document}
