@@ -1,16 +1,16 @@
-# Mostapha Benlagha — Portfolio studio
+# Mostapha Benlagha — Illustrated portfolio
 
 Static HTML for a senior full-stack engineer and creator in Wuppertal, Germany. GitHub Pages serves the repository root on `main`. This version is a separate design branch.
 
 ## Preview
 
-Run `python -m http.server 8774 --bind 127.0.0.1` from the repository root and open [the homepage](http://127.0.0.1:8774/). No build or external runtime dependencies are required.
+Run `python -m http.server 8775 --bind 127.0.0.1` from the repository root and open [the homepage](http://127.0.0.1:8775/). No build or external runtime dependencies are required.
 
 ## Site
 
-- The home page includes an interactive shortcut keypad. All navigation uses ordinary links. The orange sound key opts into short, locally synthesized clicks for the current page only.
-- Work Sans and a Caveat subset for the handwritten hint are served locally under the licenses in `fonts/`. The clock uses Europe/Berlin time. No analytics, embeds or third-party scripts are loaded.
-- The Work page links to seven case studies in `work/`. Two original SVG covers illustrate RaceLink and AIMS/VAM. The satellite contours are illustrative and contain no operational data.
+- The cover opens on software engineering. Click the portrait or focus it and press Enter to flip to the creator profile. Reduced motion switches the portrait immediately. Both profiles remain accessible through ordinary navigation without JavaScript.
+- Anton, Work Sans and the Caveat subset for the flip label are served locally under the licenses in `fonts/`. No analytics, embeds or third-party scripts are loaded.
+- The Work page links to seven case studies in `work/`. The two cover portraits were illustrated from Mostapha’s own photo using image generation. The race car and satellite illustrations are conceptual artwork.
 - About lists all four employers, skills, education and languages. Creator lists Mostapha’s own accounts and dated audience figures. Contact includes a copy button with a visible email fallback.
 - The engineering note in `notes/` links to the public [WFP Survey Designer changes](https://github.com/wfp/surveydesigner/pull/171). Legacy section URLs redirect in `theme.js`.
 
