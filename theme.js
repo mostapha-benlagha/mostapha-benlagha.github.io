@@ -4,42 +4,16 @@
     const format = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit',
     });
-    const tick = () => { clock.textContent = format.format(new Date()); };
+    const tick = () => {
+      clock.textContent = format.format(new Date());
+      const [hours, minutes] = clock.textContent.split(':').map(Number);
+      document.querySelector('.hours').style.transform = 'rotate(' + (30 * hours + minutes / 2) + 'deg)';
+      document.querySelector('.minutes').style.transform = 'rotate(' + (6 * minutes) + 'deg)';
+    };
     tick();
     setInterval(tick, 10000);
   }
 
-  const sound = document.querySelector('.k-sound');
-  if (sound && window.AudioContext) {
-    sound.disabled = false;
-    let audio;
-    function click() {
-      if (sound.getAttribute('aria-pressed') !== 'true') return;
-      audio ??= new AudioContext();
-      const tone = audio.createOscillator();
-      const gain = audio.createGain();
-      const now = audio.currentTime;
-      tone.type = 'triangle';
-      tone.frequency.setValueAtTime(930, now);
-      tone.frequency.exponentialRampToValueAtTime(170, now + 0.045);
-      gain.gain.setValueAtTime(0.13, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
-      tone.connect(gain).connect(audio.destination);
-      tone.start();
-      tone.stop(now + 0.07);
-    }
-    sound.addEventListener('click', () => {
-      const enabled = sound.getAttribute('aria-pressed') !== 'true';
-      sound.setAttribute('aria-pressed', String(enabled));
-      click();
-    });
-    document.querySelectorAll('a.key').forEach(key => {
-      key.addEventListener('pointerdown', click);
-      key.addEventListener('keydown', event => {
-        if (event.key === 'Enter') click();
-      });
-    });
-  }
   // Preserve inbound section links from the previous single-page portfolio.
   if (/\/(?:index\.html)?$/.test(location.pathname)) {
     const destinations = {
