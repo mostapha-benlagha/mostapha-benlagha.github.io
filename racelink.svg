@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+<defs>
+  <linearGradient id="t" x2="0" y2="1"><stop stop-color="#101012"/><stop offset=".4" stop-color="#46464b"/><stop offset="1" stop-color="#09090b"/></linearGradient>
+  <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#aaaeb5"/><stop offset=".25" stop-color="#fff"/><stop offset=".6" stop-color="#e7e6e2"/><stop offset="1" stop-color="#999ca3"/></linearGradient>
+  <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M0 0h23v23H0zm23 23h23v23H23z" fill="#121216"/></pattern>
+  <g id="tyre"><rect width="58" height="35" rx="6" fill="url(#t)"/><path d="M3 4H55M3 31H55" stroke="#fd5628" stroke-width="2"/></g>
+  <g id="half">
+    <path d="M-131 -60L-91 0l-55-39m252-24L68-6l57-44M118-60 144-8" stroke="#111115" stroke-width="6"/>
+    <use href="#tyre" x="-161" y="-75"/><use href="#tyre" x="85" y="-75"/>
+    <path fill="url(#t)" d="M-107 -10L-85 -52H56L99-11 0 0z"/>
+    <path fill="url(#paint)" d="M-140 0Q-40 -60 30-45Q62 -38 69-10L172-7 172 2H-140Z"/>
+    <path d="M-70 -24Q15 -48 44 -32L54-20Q10 -35 -70 -24" fill="#131317"/>
+    <path d="M142-70h41v70h-19z" fill="#131317"/><path d="M162-68h21v60z" fill="#fff"/>
+  </g>
+</defs>
+<rect width="720" height="420" fill="#ff5926"/>
+<g transform="translate(360 210) rotate(-23)">
+  <path d="M-540-125H540M-540 125H540" stroke="#fff9dc" stroke-width="4"/>
+  <rect x="218" y="-124" width="92" height="248" fill="#fff8eb"/>
+  <rect x="218" y="-124" width="92" height="248" fill="url(#grid)"/>
+  <path d="M-570-61H-120M-550-55h420M-440 60h330M-490 0h390M-400 45h290" stroke="#ffdebf" stroke-width="2"/>
+  <ellipse cx="-5" cy="16" rx="193" ry="55" opacity=".3"/>
+  <use href="#half"/><use href="#half" transform="scale(1 -1)"/>
+  <path fill="#202024" d="M-180-71h34V71h-34zM-155-19H31L95 0 31 19H-155z"/>
+  <path d="M-172-64V64M-160-64V64" stroke="#f8f6ed" stroke-width="5"/>
+  <path d="M-132 0H178" stroke="#ff5723" stroke-width="7"/>
+  <ellipse cx="22" rx="37" ry="18" fill="#0c0b10" stroke="#ddd" stroke-width="3"/>
+  <circle cx="10" r="13" fill="#ff662f"/><path d="M18-10v20" stroke="#222" stroke-width="5"/>
+  <text x="-91" y="12" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="32" fill="#fff">09</text>
+</g></svg>

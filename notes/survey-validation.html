@@ -7,11 +7,10 @@
 <meta name="description" content="An engineering note on external CSV validation, meaningful errors, and tests before side effects, based on public Survey Designer contributions.">
 <meta name="author" content="Mostapha Benlagha">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#ece7e1">
+<meta name="theme-color" content="#f8f8f5">
 <meta name="google-site-verification" content="KffzT0KibC17-NzsrEFf4VyrbWqPWx3S7Y0kwCkHc-Q">
 <link rel="canonical" href="https://mostapha-benlagha.github.io/notes/survey-validation.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="preload" href="../fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mostapha-benlagha.github.io/notes/survey-validation.html">
@@ -29,22 +28,28 @@
 <meta name="twitter:description" content="An engineering note on external CSV validation, meaningful errors, and tests before side effects, based on public Survey Designer contributions.">
 <meta name="twitter:image" content="https://mostapha-benlagha.github.io/social-preview.png">
 <meta name="twitter:image:alt" content="Mostapha Benlagha — Senior full-stack software engineer">
-<link rel="stylesheet" href="../styles.css?v=20261217-1">
-<script src="../theme.js?v=20261209-1" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validating survey files before publishing", "datePublished": "2026-12-06", "dateModified": "2026-12-09", "inLanguage": "en", "author": {"@type": "Person", "name": "Mostapha Benlagha", "url": "https://mostapha-benlagha.github.io/"}, "mainEntityOfPage": "https://mostapha-benlagha.github.io/notes/survey-validation.html", "image": "https://mostapha-benlagha.github.io/social-preview.png", "citation": ["https://github.com/wfp/surveydesigner/pull/171", "https://github.com/wfp/surveydesigner/pull/146"]}</script>
+<link rel="stylesheet" href="../styles.css?v=studio2">
+<script src="../theme.js?v=studio2" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Validating survey files before publishing", "datePublished": "2026-12-06", "dateModified": "2026-12-20", "inLanguage": "en", "author": {"@type": "Person", "name": "Mostapha Benlagha", "url": "https://mostapha-benlagha.github.io/"}, "mainEntityOfPage": "https://mostapha-benlagha.github.io/notes/survey-validation.html", "image": "https://mostapha-benlagha.github.io/social-preview.png", "citation": ["https://github.com/wfp/surveydesigner/pull/171", "https://github.com/wfp/surveydesigner/pull/146"]}</script>
 </head>
-<body class="paper">
+<body>
 <a class="skip" href="#main">Skip to content</a>
-<aside class="rail" aria-label="Work navigation"><a class="rail-back" href="../work.html">Work</a><span class="rail-line" aria-hidden="true"></span><span class="copyright">© 2026</span></aside><main id="main" class="note-main page-enter"><article>
+<header class="mast">
+<a href="../index.html" class="logo" aria-label="Mostapha Benlagha home"><svg viewBox="0 0 68 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 34V2h9l9 15 9-15h9v32h-9V17l-9 14-9-14v17zM40 2h15Q66 2 66 11q0 5-5 6 6 2 6 8 0 9-12 9H40zm9 7v5h5q6-2.5 0-5zm0 12v6h6q6-3 0-6z"/></svg></a>
+<nav aria-label="Main"><a href="../work.html">Work</a><a href="../about.html">About</a><a href="../creator.html">Creator</a><a href="../contact.html">Contact<svg aria-hidden="true" viewBox="0 0 24 24" class="i up"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+<div class="location"><svg aria-hidden="true" viewBox="0 0 24 24" class="i clock"><path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M12 6v6l4 2"/></svg> Wuppertal, DE <time></time></div>
+</header>
+<main id="main" class="note-main page-enter">
+<article>
 <p class="section-kicker">Engineering note · Python / Django</p>
 <h1>Validating survey files before publishing</h1>
-<p class="note-deck">A file can be readable, valid CSV, and still be wrong for the survey that depends on it. The useful boundary is the point before that mistake becomes an external action.</p>
+<p class="note-deck">A CSV can pass every formatting check and still be the wrong file for a survey. Where should the publishing process stop?</p>
 <p class="note-byline">Mostapha Benlagha · <time datetime="2026-12-06">6 December 2026</time></p>
-<p>I contribute to WFP projects through Reckon Digital. This note uses my merged Survey Designer changes as a concrete example, then draws out design lessons for applications that validate files and call external services. The goal is to make failure behavior explicit and reviewable across the backend, frontend, and external publishing steps.</p>
+<p>I ran into this question while working on WFP’s Survey Designer at Reckon Digital. Imagine a survey question that loads its list of answers from <code>districts.csv</code>. The author uploads a perfectly readable file called <code>regions.csv</code>. The parser is happy, but the question still has no answers.</p>
 
 <h2>The boundary matters</h2>
 <p>Survey Designer builds questionnaires that can be exported or published to data-collection platforms. Some questions load choices from an external CSV. That creates two inputs to consider together: the survey definition and the data file it references. Checking a file in isolation cannot establish that the combination is usable.</p>
-<p>The public change in <a href="https://github.com/wfp/surveydesigner/pull/171">PR #171</a> validates those external choice files, adds configurable resource limits, and includes tests that reject invalid input before conversion or external requests. The important engineering question is where that guarantee lives. A check performed after publication cannot protect the system from the publication itself.</p>
+<p>My change in <a href="https://github.com/wfp/surveydesigner/pull/171">PR #171</a> validates those external choice files, adds configurable resource limits, and includes tests that reject invalid input before conversion or external requests. If the file is missing, we can tell the author which question needs it before sending anything to a publishing service.</p>
 <ol class="note-flow" aria-label="Simplified validation sequence"><li><strong>Collect inputs</strong>Survey definition and referenced choice files</li><li><strong>Validate together</strong>Content, references, and resource limits</li><li><strong>Allow effects</strong>Generate or publish only after validation</li></ol>
 <p>For similar systems, I would make this boundary explicit in the service design. The caller should receive either a usable result or an actionable failure. Repeating partial checks in several screens makes the guarantee harder to reason about: a future endpoint can accidentally skip one. A shared server-side boundary also protects callers that never use the browser interface.</p>
 
@@ -68,7 +73,13 @@
 <p>The broader lesson is that frontend error handling is part of the same contract as backend validation. A backend can return an excellent explanation that a generic notification discards. Conversely, an interface that assumes every response has one shape can fail while trying to display the original failure. A deliberate fallback preserves a usable interface when the response is incomplete.</p>
 <div class="note-callout"><strong>The practical result:</strong> reject invalid input before external effects, preserve enough context to identify the problem, and test that the forbidden action never happened. Those are reviewable behavior changes, even when no business metric is available.</div>
 
-<div class="note-sources"><h2>Public implementation and context</h2><ul><li><a href="https://github.com/wfp/surveydesigner/pull/171">PR #171: external choice-file validation and configuration</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://github.com/wfp/surveydesigner/pull/146">PR #146: error handling and logging</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://vamresources.manuals.wfp.org/docs/survey-designer">WFP Survey Designer product documentation</a>.</li></ul></div>
-</article><footer class="next-page"><a href="../work.html">More work</a></footer></main>
+<div class="note-sources">
+<h2>Public implementation and context</h2><ul><li><a href="https://github.com/wfp/surveydesigner/pull/171">PR #171: external choice-file validation and configuration</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://github.com/wfp/surveydesigner/pull/146">PR #146: error handling and logging</a> · authored by Mostapha Benlagha · merged.</li><li><a href="https://vamresources.manuals.wfp.org/docs/survey-designer">WFP Survey Designer product documentation</a>.</li></ul></div>
+</article>
+<footer class="next-page"><a href="../work.html">More work</a></footer></main>
+<footer class="base">
+<div class="title-line"><a class="hello" href="../contact.html">Get in touch <svg aria-hidden="true" viewBox="0 0 24 24" class="i up"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="../Mostapha_benlagha_resume.pdf?v=studio2">Resume (PDF) <svg aria-hidden="true" viewBox="0 0 24 24" class="i up"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="net"><span>© 2026 Mostapha Benlagha</span><a href="https://github.com/mostapha-benlagha" rel="me">GitHub</a><a href="https://www.linkedin.com/in/mostapha-benlagha/" rel="me">LinkedIn</a><a href="https://www.instagram.com/mostapha.benlagha/" rel="me">Instagram</a><a href="https://www.tiktok.com/@mostapha.yap" rel="me">TikTok</a></div>
+</footer>
 </body>
 </html>

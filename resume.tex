@@ -3,6 +3,12 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\pdfinfo{
+  /Title (Mostapha Benlagha - Senior Full-Stack Software Engineer)
+  /Author (Mostapha Benlagha)
+  /Subject (Software engineering experience, selected projects and technical skills)
+  /Keywords (TypeScript, React, Angular, Node.js, NestJS, Python, Django, Airflow, AWS)
+}
 
 % Page layout
 \setlength{\textwidth}{174mm}
@@ -14,7 +20,7 @@
 \setlength{\parindent}{0pt}
 \pagestyle{empty}
 \raggedright
-\linespread{1.0}
+\linespread{1.055}
 \hyphenpenalty=10000
 
 % Searchable text and plain black links
@@ -26,44 +32,44 @@
 
 % Section and job headings
 \newcommand{\heading}[1]{%
-  \par\vspace{12pt}{\large\bfseries #1}\par
+  \par\vspace{12pt}{\Large\sffamily\bfseries #1}\par
   \vspace{3pt}\hrule\vspace{7pt}}
 \newcommand{\role}[4]{%
-  \textbf{#1}\hfill #2\par
+  {\large\sffamily\bfseries #1}\hfill {\sffamily #2}\par
   \textit{#3}\hfill\textit{#4}\par}
 \newcommand{\point}[1]{%
   \par\vspace{4pt}\begingroup\hangindent=14pt
   \makebox[14pt][l]{\textbullet}#1\par\endgroup}
 
 \begin{document}
-\begin{center}
-  {\LARGE\bfseries Mostapha Benlagha}\\[4pt]
-  {\large Senior Full-Stack Software Engineer}\\[5pt]
-  Wuppertal, Germany\sep +49 152 07191067\sep
-  \href{mailto:mos.benlagha@gmail.com}{mos.benlagha@gmail.com}\\[3pt]
-  \href{https://www.linkedin.com/in/mostapha-benlagha}{LinkedIn}\sep
-  \href{https://github.com/mostapha-benlagha}{GitHub}\sep
-  \href{https://mostapha-benlagha.github.io/}{Portfolio}\sep
-  Two weeks' notice
-\end{center}
+{\sffamily\bfseries\fontsize{28}{31}\selectfont Mostapha Benlagha}\par
+\vspace{2pt}
+{\sffamily\Large Senior Full-Stack Software Engineer}\par
+\vspace{7pt}
+Wuppertal, Germany\sep +49 152 07191067\sep
+\href{mailto:mos.benlagha@gmail.com}{mos.benlagha@gmail.com}\par
+\vspace{2pt}
+\href{https://www.linkedin.com/in/mostapha-benlagha}{LinkedIn}\sep
+\href{https://github.com/mostapha-benlagha}{GitHub}\sep
+\href{https://mostapha-benlagha.github.io/}{Portfolio}\sep Two weeks' notice\par
+\vspace{10pt}
+Full-stack engineer with 7+ years building web and mobile applications in TypeScript and Python. Led up to nine developers through the iOS and Android launch of RaceLink, now at 5,000+ Google Play downloads. At Reckon Digital, I build React and Django applications and Python data pipelines for the UN World Food Programme (WFP).
 
-Full-stack engineer with 7+ years of experience building web and mobile applications in TypeScript and Python. Led a team of up to nine through RaceLink's iOS and Android launch. Now building React and Django applications for the UN World Food Programme (WFP) as a contractor at Reckon Digital.
-
-\heading{Professional Experience}
+\heading{Professional experience}
 \role{Reckon Digital}{Dec 2025 -- Present}{Senior Software Engineer, Contractor}{Remote, UK}
-{\small Contract with flexible hours, concurrent with SoBiapi through July 2026.}\par
+{\small Part-time with flexible hours during the overlap with SoBiapi (Dec 2025 -- Jul 2026).}\par
+\point{Changed WFP's food security pipeline to fail on incomplete database writes so Apache Airflow no longer reports partial loads as successful.}
 \point{Built \href{https://github.com/wfp/surveydesigner/pull/171}{file validation} and \href{https://github.com/wfp/surveydesigner/pull/173}{dependency checks} in \href{https://www.surveydesigner.vam.wfp.org/}{Survey Designer} so authors can catch missing files and conflicting survey references before publication.}
-\point{Built bulk editing and recovery tools in React and Django so WFP analysts can update satellite assessments in batches and restore deleted records.}
-\point{Developed and maintained 5+ Python data pipelines, including two for VAM Nutrition. Refactored legacy jobs so temporary API failures trigger automatic retries.}
-\point{Changed WFP's food security pipeline to stop on incomplete database writes so Apache Airflow no longer marks partial loads as successful.}
+\point{Built bulk editing and recovery tools in React and Django for AIMS. WFP analysts can now update satellite assessments in batches and restore deleted records.}
+\point{Developed and maintained 5+ Python pipelines, including two for VAM Nutrition. Added automatic retries for temporary API failures in legacy jobs.}
 \point{Took Survey Designer features from prototype reviews with technical leads through QA and release in Azure DevOps. Deployed Core Engine pipelines to AWS with GitHub Actions.}
 
 \vspace{10pt}
 \role{SoBiapi}{Nov 2021 -- Jul 2026}{Development Team Lead}{Remote}
 {\small Joined as Frontend Developer. Promoted to Lead Frontend Developer in Jan 2022 and Team Lead in Jul 2022.}\par
-\point{Led five client projects from scoping to launch. Presented architecture options to clients and agreed on release plans based on deadlines and team capacity.}
-\point{Led up to nine developers on RaceLink. Designed the core as a NestJS monolith to simplify the initial release and built real-time chat as a separate service.}
-\point{Co-led the modernization of Skillpilot, a learning platform serving 5,000+ students. Developed features across the frontend and backend for four years.}
+\point{Delivered five client projects from scoping to launch. Worked with clients to choose architectures and plan releases around deadlines and team capacity.}
+\point{Led up to nine developers on RaceLink. Designed the core as a NestJS monolith to simplify the first release and built real-time chat as a separate service.}
+\point{Co-led the modernization of Skillpilot, a learning platform serving 5,000+ students. Built frontend and backend features over four years.}
 \point{Mentored five junior developers, reviewed code and conducted technical interviews and coding assessments.}
 
 \vspace{10pt}
@@ -71,40 +77,42 @@ Full-stack engineer with 7+ years of experience building web and mobile applicat
 \point{Built Angular interfaces and Node.js REST APIs backed by MongoDB and PostgreSQL.}
 \vspace{10pt}
 \role{ITexc Agency}{Jan 2019 -- Mar 2021}{Full-Stack Developer}{Algiers, Algeria}
-\point{Built an Angular dashboard and Express.js APIs for \href{https://thebravespirit.org/}{The Brave Spirit}, so administrators could manage courses and users and track activity using data from MongoDB.}
+\point{Built an Angular dashboard and Express.js APIs for \href{https://thebravespirit.org/}{The Brave Spirit}, giving administrators a single place to manage courses, users and activity stored in MongoDB.}
 \point{Developed e-commerce features for Babashop and Full House DZ and contributed to Safariyatkom, a management application for travel agencies.}
 
 \newpage
-\linespread{1.0}\selectfont
+\linespread{1.12}\selectfont
+{\sffamily\bfseries Mostapha Benlagha}\hfill {\sffamily Senior Full-Stack Software Engineer}\par
 \heading{Technical skills}
 \textbf{Frontend and mobile}\enspace TypeScript, JavaScript, Angular, React, React Native, Next.js\par
 \textbf{Backend and data}\enspace Node.js, NestJS, Express.js, Python, Django, PostgreSQL, MongoDB, Redis\par
 \textbf{Infrastructure}\enspace AWS, Docker, Dokploy, Azure DevOps, GitHub Actions, RabbitMQ, Airflow, Sentry\par
 \textbf{Design}\enspace Figma and Adobe Photoshop for freelance design projects\par
 
+\vspace{5pt}
 \heading{Selected projects}
-\textbf{Greadn}\hfill\href{https://greadn.com/}{greadn.com}\par
-Greadn helps freelancers compare market rates, estimate profitability and set daily fees. Built the application from scratch, including a custom React component library, and took it to production.\par
-{\small\textit{React, Express.js, MongoDB}}\par
-
-\vspace{8pt}
-\textbf{Skillpilot}\hfill\href{https://skillpilot.io/}{Skillpilot}\sep\href{https://upskilling.com/a-propos/}{Upskilling}\par
-Built scheduling, absence tracking and certification features for Skillpilot, introducing shared state management and automated tests. Refactored services and replaced libraries to upgrade Angular from 9 to 15 in about a month, then continued through Angular 18.\par
-{\small\textit{Angular, TypeScript, Express.js, MongoDB}}\par
-
-\vspace{8pt}
-\textbf{RaceLink}\hfill\href{https://racelink-app.co/}{Website}\sep\href{https://apps.apple.com/us/app/racelink/id6755679484}{App Store}\sep\href{https://play.google.com/store/apps/details?id=co.racelink.app}{Google Play}\par
-RaceLink is a motorsport community app with a social feed, events, live chat and 5,000+ downloads on Google Play. Built WebSocket messaging for the React Native app and standardized RabbitMQ error handling across services.\par
+{\large\bfseries\sffamily RaceLink}\hfill\href{https://racelink-app.co/}{Website}\sep\href{https://apps.apple.com/us/app/racelink/id6755679484}{App Store}\sep\href{https://play.google.com/store/apps/details?id=co.racelink.app}{Google Play}\par
+Built WebSocket chat for a React Native motorsport app with a social feed and events. Standardized RabbitMQ error handling across services and deployed Docker containers with Dokploy.\par
 {\small\textit{React Native, NestJS, PostgreSQL, Redis, RabbitMQ, WebSockets, Docker, Dokploy}}\par
 
-\vspace{8pt}
-\textbf{SASURF}\hfill\href{https://sasurf.com/}{sasurf.com}\par
-SASURF verifies customer identities for businesses and sends results to partners through webhooks. Refactored the Express.js API to exclude raw ID images from webhook payloads and added a React dashboard preview showing partners exactly which fields they receive.\par
+\vspace{14pt}
+{\large\bfseries\sffamily Skillpilot}\hfill\href{https://skillpilot.io/}{Skillpilot}\sep\href{https://upskilling.com/a-propos/}{Upskilling}\par
+Built scheduling, absence tracking and certification features. Introduced shared state management and automated tests. Refactored services and replaced libraries to upgrade Angular from 9 to 15 in about a month, then continued through Angular 18.\par
+{\small\textit{Angular, TypeScript, Express.js, MongoDB}}\par
+
+\vspace{14pt}
+{\large\bfseries\sffamily SASURF}\hfill\href{https://sasurf.com/}{sasurf.com}\par
+Removed raw ID images from identity verification webhooks in the Express.js API. Added a preview in the React dashboard so partners can see exactly which fields they receive.\par
 {\small\textit{React, Express.js, MongoDB, Docker, Dokploy}}\par
 
-\vspace{8pt}
-\textbf{NXT Agent}\par
-NXT Agent helps real estate teams prepare for client appointments. Built AI-assisted meeting simulations and scheduling tools in Next.js.\par
+\vspace{14pt}
+{\large\bfseries\sffamily Greadn}\hfill\href{https://greadn.com/}{greadn.com}\par
+Built and launched a pricing tool that lets freelancers compare market rates, estimate profitability and set daily fees. Created a reusable React component library for the application.\par
+{\small\textit{React, Express.js, MongoDB}}\par
+
+\vspace{14pt}
+{\large\bfseries\sffamily NXT Agent}\par
+Built AI-assisted meeting simulations and scheduling tools in Next.js so real estate teams could rehearse client conversations before appointments.\par
 
 \heading{Education}
 \textbf{Bachelor's Degree in Computer Science} (Jul 2020)\par
