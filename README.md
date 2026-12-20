@@ -1,16 +1,16 @@
-# Mostapha Benlagha — Strata
+# Mostapha Benlagha — Personal portfolio
 
 Static HTML for a senior full-stack engineer and creator in Wuppertal, Germany. GitHub Pages serves the repository root on `main`. This version is a separate design branch.
 
 ## Preview
 
-Run `python -m http.server 8776 --bind 127.0.0.1` from the repository root and open [the homepage](http://127.0.0.1:8776/). No build or external runtime dependencies are required.
+Run `python -m http.server 8777 --bind 127.0.0.1` from the repository root and open [the homepage](http://127.0.0.1:8777/). No build or external runtime dependencies are required.
 
 ## Site
 
-- The homepage uses a Canvas 2D terrain renderer with three synthetic landscapes. Drag to rotate and tilt, use the arrow keys with the canvas focused, or press Home to reset the angle. The info button explains the drawing. The renderer is idle between interactions. A static view is available with JavaScript disabled.
-- Geist and Geist Mono are self-hosted under the licenses in `fonts/`. The clock uses Europe/Berlin time. No analytics, embeds or third-party scripts are loaded.
-- The Work page links to seven case studies in `work/`. The homepage shows three selected projects. The terrain is an independent visual experiment and uses no operational data.
+- The homepage is a short personal introduction with Mostapha’s own portrait, experience, resume, contact and social links. Projects live on Work.
+- Newsreader and Work Sans are self-hosted under the licenses in `fonts/`. The profile and navigation are readable without JavaScript.
+- The Work page links to seven case studies in `work/`.
 - About lists all four employers, skills, education and languages. Creator lists Mostapha’s own accounts and dated audience figures. Contact includes a copy button with a visible email fallback.
 - The engineering note in `notes/` links to the public [WFP Survey Designer changes](https://github.com/wfp/surveydesigner/pull/171). Legacy section URLs redirect in `theme.js`.
 

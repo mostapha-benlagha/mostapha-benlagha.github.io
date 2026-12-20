@@ -1,19 +1,4 @@
 (() => {
-  const clock = document.querySelector('.location time');
-  if (clock) {
-    const format = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit',
-    });
-    const tick = () => {
-      clock.textContent = format.format(new Date());
-      const [hours, minutes] = clock.textContent.split(':').map(Number);
-      document.querySelector('.hours').style.transform = 'rotate(' + (30 * hours + minutes / 2) + 'deg)';
-      document.querySelector('.minutes').style.transform = 'rotate(' + (6 * minutes) + 'deg)';
-    };
-    tick();
-    setInterval(tick, 10000);
-  }
-
   // Preserve inbound section links from the previous single-page portfolio.
   if (/\/(?:index\.html)?$/.test(location.pathname)) {
     const destinations = {
