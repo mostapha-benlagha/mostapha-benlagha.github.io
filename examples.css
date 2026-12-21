@@ -1,0 +1,94 @@
+@font-face {
+  font-family: Mono;
+  src: url(fonts/geist-mono.woff2) format("woff2");
+  font-display: swap;
+}
+.work-page { position:relative }
+#examples { margin: -4em 0 4em }
+.switcher { display:flex; gap:2em; justify-content:flex-end; margin-bottom:2em }
+.switcher button { font-weight:520; padding:.45em 0; letter-spacing:-.03em; border-bottom:2px solid transparent }
+.switcher button:hover,.switcher button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
+.experiment {
+  --pale: #d7e1ff;
+  --tint:#ffffff42;
+  --warm:#ffdab0;
+  display:grid; grid-template-columns: .94fr 1fr; gap:2em 8%;
+  align-items:center; background:#243fa2; color:white;
+  padding:clamp(35px,4.6vw,65px) clamp(30px,5vw,76px) 1.4em;
+  font-size:clamp(16px,1.3vw,19px);
+}
+.explanation h2 { font-size:clamp(38px,3.8vw,60px); letter-spacing:-.03em }
+.explanation p { margin:1em 0 1.45em; color:#edf1ff; line-height:1.55; text-wrap:pretty }
+.explanation a,.fix,.reset { font-size:.91em; font-weight:530; text-decoration:underline; text-underline-offset:.25em; text-decoration-color:#afc0fc }
+.explanation a:hover,.fix:hover,.reset:hover { color:white; text-decoration-color:white }
+.experiment :focus-visible,.dismiss:focus-visible { outline:2px solid #fff; outline-offset:3px }
+.controls { min-width:0 }
+.controls label,.file-label,.fineprint { display:flex; align-items:center; justify-content:space-between; gap:1em }
+.controls label { font-size:.9em; font-weight:520; margin:.6em 0 .35em }
+.controls label:first-child { margin-top:0 }
+.file-label { font-size:.9em; margin-bottom:.35em; gap:.3em; flex-wrap:wrap }
+.controls .file-label label { font-size:1em; margin:0 }
+.file-label output { font-variant-numeric:tabular-nums }
+.controls input[type=text],.controls textarea,.controls select,.controls pre {
+  padding:.55em .75em; font: 440 .88em/1.45 Mono,monospace; color:inherit;
+  border:1px solid #ffffff72; border-radius:4px; background:#142c84;
+  display:block; width:100%; min-width:0; color-scheme:dark; margin:0;
+}
+.controls textarea { resize:vertical; min-height:5em }
+.controls pre { white-space:pre-wrap; overflow-wrap:anywhere; min-height:9em }
+.controls select { font-family:Work,sans-serif; text-overflow:ellipsis }
+.controls select:disabled { opacity:.78 }
+.controls input { accent-color:#fff }
+.controls input[type=range] { width:100%; margin:.65em 0; height:30px; cursor:ew-resize }
+.controls .before { justify-content:flex-start; gap:.4em; margin:1em 0; cursor:pointer }
+.before input { width:1.2em; height:1.2em }
+.controls output { font:500 1em Mono,monospace }
+.records { display:flex; align-items:center; gap:1%; height:clamp(60px,6.8vw,95px); margin-top:1em }
+.records span {
+  flex:1; height:100%; background:#f7f8ff; border:1.5px solid white; border-radius:3px; position:relative;
+  transition: background .16s,transform .16s;
+}
+.records span::before,.records span::after { content:""; position:absolute; inset:12% 21% auto; height:2px; background:#2540a1 }
+.records span::after { top:22%; right:38% }
+.records .missing {
+  border:1.5px dashed var(--warm);
+  background:repeating-linear-gradient(-45deg,#ffffff00 0px 6px,#ffdbb124 6px 8px);
+  transform:translateY(3px);
+}
+.records .missing::before,.records .missing::after { display:none }
+.comparison { display:flex; justify-content:space-between; gap:1em; color:var(--pale); font-size:.88em }
+.comparison>div { flex:1 }
+.comparison>div+div { padding-left:1.5em; border-left:1px solid var(--tint); flex:1.4 }
+.comparison strong { display:block; color:white; font-size:1.18em; margin-top:.15em }
+.status { margin-top:1em; font-weight:520; font-size:.9em; overflow-wrap:anywhere }
+.experiment .warning { color:var(--warm) }
+.fineprint { grid-column:1/-1; border-top:1px solid var(--tint); padding-top:1em; font-size:.77em; color:var(--pale) }
+.reset,.fix { padding:.28em 0; flex-shrink:0 }
+.reset { font-size:1.05em; text-decoration:none }
+body:has(dialog[open]) { overflow:hidden }
+dialog { width:min(94vw,990px); padding:0; border:none; color:white; background:#243fa2; max-height:92svh; overscroll-behavior:contain }
+dialog::backdrop { background:#15162680; backdrop-filter:blur(5px) }
+.dismiss { position:absolute; right:6px; top:6px; display:grid; place-content:center; width:40px; height:40px; font-size:30px; line-height:1 }
+dialog .experiment { font-size:16px; padding:56px 6% 1.3em }
+@media (max-width:900px) {
+  .experiment { column-gap:5%; padding-inline:4% }
+  .comparison>div+div { padding-left:.75em }
+}
+@media (max-width:740px) {
+  #examples { margin:1em 0 3em }
+  .switcher { margin-bottom:1em; gap:4vw; justify-content:flex-start; font-size:clamp(13px,3.6vw,16px) }
+  .experiment,dialog .experiment { grid-template-columns:1fr; padding:32px 6% 1.25em; gap:1.6em; font-size:16px }
+  dialog .experiment { padding-top:48px }
+  .explanation h2 { font-size:clamp(31px,7vw,39px) }
+  .explanation p { margin:.6em 0; line-height:1.48 }
+  .comparison { font-size:13px }
+  .controls input[type=text],.controls textarea,.controls select { font-size:16px }
+  .controls label,.file-label { font-size:.88em }
+  .switcher button { min-height:44px }
+  .fineprint { font-size:.76em; gap:.5em }
+  .records span::after { top:24% }
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes reveal { from { opacity:0; transform:translateY(7px) } }
+  dialog[open],.experiment .explanation,.experiment .controls { animation:reveal .28s ease-out }
+}

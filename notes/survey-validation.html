@@ -52,6 +52,7 @@
 <p class="note-byline">Mostapha Benlagha · <time datetime="2026-12-06">6 December 2026</time></p>
 <p>I ran into this question while working on WFP’s Survey Designer at Reckon Digital. Imagine a survey question that loads its list of answers from <code>districts.csv</code>. The author uploads a perfectly readable file called <code>regions.csv</code>. The parser is happy, but the question still has no answers.</p>
 
+<p><a href="../work.html#survey">Try the example with sample data →</a></p>
 <h2>The boundary matters</h2>
 <p>Survey Designer builds questionnaires that can be exported or published to data-collection platforms. Some questions load choices from an external CSV. That creates two inputs to consider together: the survey definition and the data file it references. Checking a file in isolation cannot establish that the combination is usable.</p>
 <p>My change in <a href="https://github.com/wfp/surveydesigner/pull/171">PR #171</a> validates those external choice files, adds configurable resource limits, and includes tests that reject invalid input before conversion or external requests. If the file is missing, we can tell the author which question needs it before sending anything to a publishing service.</p>

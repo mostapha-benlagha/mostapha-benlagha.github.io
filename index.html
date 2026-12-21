@@ -32,6 +32,10 @@
 <link rel="stylesheet" href="styles.css?v=personal2">
 <script src="theme.js?v=personal2" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://mostapha-benlagha.github.io/#website", "url": "https://mostapha-benlagha.github.io/", "name": "Mostapha Benlagha", "inLanguage": "en", "publisher": {"@id": "https://mostapha-benlagha.github.io/#person"}}, {"@type": "ProfilePage", "@id": "https://mostapha-benlagha.github.io/#profile", "url": "https://mostapha-benlagha.github.io/", "name": "Mostapha Benlagha | Senior Full-Stack Engineer & Content Creator", "description": "Senior full-stack engineer in Germany with 7+ years in TypeScript and Python. Led up to nine developers on RaceLink. Now building WFP software at Reckon Digital.", "inLanguage": "en", "dateModified": "2026-12-20", "isPartOf": {"@id": "https://mostapha-benlagha.github.io/#website"}, "mainEntity": {"@id": "https://mostapha-benlagha.github.io/#person"}}, {"@type": "Person", "@id": "https://mostapha-benlagha.github.io/#person", "name": "Mostapha Benlagha", "jobTitle": "Senior Full-Stack Software Engineer", "url": "https://mostapha-benlagha.github.io/", "image": "https://mostapha-benlagha.github.io/mostapha-benlagha.jpg", "description": "Mostapha Benlagha is a senior full-stack software engineer and content creator based in Wuppertal, Germany. He shares life in Germany on Instagram as mostapha.benlagha and on TikTok as mostapha.yap.", "address": {"@type": "PostalAddress", "addressLocality": "Wuppertal", "addressCountry": "DE"}, "worksFor": {"@type": "Organization", "name": "Reckon Digital"}, "sameAs": ["https://github.com/mostapha-benlagha", "https://www.linkedin.com/in/mostapha-benlagha/", "https://www.instagram.com/mostapha.benlagha/", "https://www.tiktok.com/@mostapha.yap"], "knowsAbout": ["TypeScript", "React", "Angular", "Node.js", "NestJS", "Python", "Django", "PostgreSQL", "RabbitMQ", "Apache Airflow", "Docker", "AWS"], "alternateName": ["Mostapha Elamine Ben Lagha", "mostapha.benlagha", "mostapha.yap", "Mostapha yapping"]}]}</script>
+<link rel="stylesheet" href="album.css?v=stories2">
+<link rel="stylesheet" href="examples.css?v=stories2">
+<script defer src="album.js?v=stories2"></script>
+<script defer src="examples.js?v=stories2"></script>
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to content</a>
@@ -47,17 +51,30 @@
 <main class="home" id="main">
 <div class="letter">
 <h1>Hi, I’m <em>Mostapha.</em></h1>
-<p>I started out as a developer in Algiers in 2019. Today I’m a senior full-stack engineer based in Wuppertal, Germany.</p>
-<p>At <a href="about.html#reckon">Reckon Digital</a>, I build software for the UN World Food Programme. One of my jobs is helping survey authors catch mistakes before they send out a questionnaire.</p>
-<p>I also make <a href="creator.html">videos about life in Germany</a>. I’ve covered degree recognition and finding an apartment while still in Algeria. Sometimes I just take the camera to the gym.</p>
+<p>I started out as a developer in <span data-city="1">Algiers</span> in 2019. Today I’m a senior full-stack engineer based in <span data-city="2">Wuppertal</span>, Germany.</p>
+<p>At <a href="about.html#reckon">Reckon Digital</a>, I build software for the UN World Food Programme. I help survey authors catch mistakes before a questionnaire goes live. <a class="try" href="notes/survey-validation.html"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M8 5.7 14.5 10 8 14.3z"/></svg>Try a survey check</a></p>
+<p>I also make <a href="creator.html">videos about life in Germany</a>. I talk about getting a degree recognised and finding a flat in Germany while still in Algeria. Sometimes I just take the camera to the gym.</p>
 <div class="links"><a href="about.html#experience-title">My experience <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a><a href="Mostapha_benlagha_resume.pdf?v=studio2">Resume <span>(PDF)</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </div>
-<figure class="photo">
-<img src="mostapha-benlagha.jpg" alt="Mostapha Benlagha" width="460" height="460" fetchpriority="high">
+<figure id="album" class="album" aria-label="Photographs">
+<div class="prints">
+<button class="flip" type="button" aria-label="Show next photo" disabled>
+<span class="print front"><img src="mostapha-benlagha.jpg" draggable="false" alt="Mostapha Benlagha" width="460" height="460" fetchpriority="high"><span>That’s me!</span></span>
+<span class="print left"><img src="algiers.jpg" draggable="false" alt="View of the port from the Casbah of Algiers" width="960" height="540" fetchpriority="low"><span>Algiers, Algeria</span></span>
+<span class="print right"><img src="wuppertal.jpg" draggable="false" alt="The suspension railway in Wuppertal" width="960" height="640" fetchpriority="low"><span>Wuppertal, Germany</span></span>
+</button>
+</div>
+<figcaption hidden>
+<button type="button" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button>
+<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+<button type="button" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+<span class="sr" aria-live="polite"></span>
+</figcaption>
 </figure>
 </main>
 <footer class="base">
 <div class="net"><a class="address" href="mailto:mos.benlagha@gmail.com">mos.benlagha@gmail.com <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/mostapha-benlagha" rel="me">GitHub</a><a href="https://www.linkedin.com/in/mostapha-benlagha/" rel="me">LinkedIn</a><a href="https://www.instagram.com/mostapha.benlagha/" rel="me">Instagram</a><a href="https://www.tiktok.com/@mostapha.yap" rel="me">TikTok</a></div>
+<a class="credit" href="about.html#photos">Photo credits</a>
 </footer>
 </body>
 </html>
